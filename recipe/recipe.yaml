@@ -24,17 +24,23 @@ requirements:
     - setuptools
   run:
     - python >=${{ python_min }}
-    - google-api-core <3.0.0,>=2.25.0
-    - google-auth !=2.24.0,!=2.25.0,<3.0.0,>=2.14.1
-    - grpc-google-iam-v1 <1.0.0,>=0.14.2
-    - grpcio <2.0.0,>=1.59.0
-    - proto-plus <2.0.0,>=1.26.1
+    - google-api-core >=2.25.0,<3.0.0
+    - google-auth >=2.14.1,!=2.24.0,!=2.25.0,<3.0.0
+    - grpc-google-iam-v1 >=0.14.2,<1.0.0
+    - grpcio >=1.59.0,<2.0.0
+    - proto-plus >=1.26.1,<2.0.0
     - protobuf >=6.33.5,<8.0.0
 
 tests:
   - python:
       imports:
         - google.cloud.iam
+        - google
+        - google.cloud.iam_credentials
+        - google.cloud.iam_credentials_v1
+        - google.cloud.iam_v2
+        - google.api_core
+        - grpc
       pip_check: true
       python_version:
         - ${{ python_min }}.*
@@ -45,8 +51,9 @@ about:
   license: Apache-2.0
   license_file: LICENSE
   summary: Google Cloud Iam API client library
-  description: |
-    Google Cloud Iam API client library
+  description: "IAM Service Account Credentials API is a Google Cloud service that lets client applications communicate with the Cloud Identity and Access Management (IAM) platform. Cloud IAM lets administrators authorize who can take action on specific resources, giving you full control and visibility to manage Google Cloud
+    resources centrally. For enterprises with complex organizational structures, hundreds of workgroups, and many projects, Cloud IAM provides a unified view into security policy across your entire organization, with built-in auditing to ease compliance processes.\nSee the [quick start guide](https://googleapis.dev/python/iamcredentials/latest/index.html#quick-start)."
+  repository: https://googleapis.dev/python/iamcredentials/latest/index.html
 
 extra:
   recipe-maintainers:
